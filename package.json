@@ -1,0 +1,21 @@
+{
+  "name": "pfip-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capacitor packaging for the existing PFIP single-file web application",
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "check:html": "node scripts/check-html.mjs",
+    "cap:sync": "npm run prepare:web && cap sync",
+    "cap:add:android": "npm run prepare:web && cap add android",
+    "cap:add:ios": "npm run prepare:web && cap add ios",
+    "android:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug",
+    "ios:simulator": "npm run cap:sync && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build/ios build"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}
