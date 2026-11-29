@@ -1,0 +1,9 @@
+{
+  "appId": "com.finhealth.pfip",
+  "appName": "PFIP",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "automatic"
+  }
+}
