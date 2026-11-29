@@ -13,7 +13,9 @@
     "ios:simulator": "npm run cap:sync && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build/ios build"
   },
   "dependencies": {
-    "@capacitor/core": "^8.6.3"
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/ios": "^8.6.3"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.3"
