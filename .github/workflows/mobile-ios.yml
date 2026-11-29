@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
+          package-manager-cache: false
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Check source JavaScript
