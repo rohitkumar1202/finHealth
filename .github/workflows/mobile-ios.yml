@@ -36,7 +36,7 @@ jobs:
           mkdir -p build/artifacts
           ditto -c -k --sequesterRsrc --keepParent build/ios/Build/Products/Debug-iphonesimulator/App.app build/artifacts/PFIP-iOS-Simulator.zip
       - name: Upload iOS Simulator build
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: pfip-ios-simulator
           path: build/artifacts/PFIP-iOS-Simulator.zip
