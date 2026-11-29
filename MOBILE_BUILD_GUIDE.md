@@ -9,7 +9,7 @@ This branch packages the existing single-file PFIP application for Android and i
 - Capacitor 8 is used for the native shell.
 - App ID placeholder: `com.finhealth.pfip`. Confirm ownership/branding before store submission.
 - App data remains device-local in this foundation. There is no cloud sync or account backend.
-- The committed household backup JSON files are deliberately not copied into the app bundle.
+- The canonical `dashboard_data/dashboard_data.json` demo snapshot is copied into the app bundle so first launch can load sample data. The separately dated root-level backup export is not bundled. Replace demo data with a clean release dataset before store submission.
 
 ## Requirements
 
