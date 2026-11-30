@@ -92,3 +92,40 @@ Before public release:
 - The app has no native cloud-sync service in this branch.
 
 These are test targets, not features certified as working in native builds.
+
+## Signed Android release (APK + Google Play AAB)
+
+The separate Android Release (APK + AAB) workflow creates a signed release APK for direct testing and a signed Android App Bundle (AAB) for Google Play. It is manual (Actions → Android Release (APK + AAB) → Run workflow) and also runs when a v* tag is pushed. It does not change the desktop app or main.
+
+### One-time upload-key setup
+
+Create an Android upload keystore on a trusted local machine (keep a secure offline backup; never commit it):
+
+```bash
+keytool -genkeypair -v -keystore pfip-upload-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias pfip-upload
+```
+
+Convert it to a single-line Base64 value:
+
+- macOS/Linux: `base64 -i pfip-upload-key.jks | tr -d '\\n'`
+- PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("pfip-upload-key.jks"))`
+
+In GitHub → repository Settings → Secrets and variables → Actions, add these repository secrets:
+
+| Secret | Value |
+|---|---|
+| ANDROID_KEYSTORE_BASE64 | Base64 output of the JKS file |
+| ANDROID_KEYSTORE_PASSWORD | Keystore password |
+| ANDROID_KEY_ALIAS | pfip-upload (or the alias you chose) |
+| ANDROID_KEY_PASSWORD | Key password |
+
+Never paste passwords or keystore contents into chat, source files, or workflow logs. If these secrets are absent, the release workflow stops before building.
+
+### Build and download
+
+1. Open the repository's Actions tab.
+2. Select Android Release (APK + AAB) and click Run workflow on mobile/capacitor-foundation.
+3. When the run succeeds, download pfip-android-release-apk and/or pfip-android-release-aab from the run's Artifacts section.
+4. Upload the AAB to Google Play Console. Google Play App Signing should be enabled during Play setup; retain the upload keystore securely for future updates.
+
+The APK is signed with the upload key and is suitable for controlled testing. The AAB is the Play upload artifact. These CI builds are not by themselves store approval: confirm the application ID, versioning, privacy disclosures, financial-features declarations, target API requirements, icons, and device testing before publishing. Keep the upload key and its backup safe; losing it can complicate app updates.
