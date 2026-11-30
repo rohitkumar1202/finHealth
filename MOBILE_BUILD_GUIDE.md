@@ -45,9 +45,31 @@ Debug build helpers:
 ```bash
 npm run android:debug
 npm run ios:simulator
-``
+```
 
 The iOS command requires macOS/Xcode. The Android command requires Android SDK/Gradle prerequisites.
+
+## Android release APK and AAB (GitHub Actions)
+
+The Android workflow always creates a debug APK. To create **signed release APK and AAB**:
+
+1. Generate a dedicated upload keystore on a trusted computer. Keep at least two secure offline backups; never commit it to Git.
+   ```bash
+   keytool -genkeypair -v -keystore pfip-upload-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias pfip-upload
+   ```
+2. Base64-encode the keystore without adding line breaks:
+   - macOS: `base64 < pfip-upload-key.jks | tr -d '\\n' | pbcopy`
+   - Linux: `base64 -w 0 pfip-upload-key.jks`
+   - PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("pfip-upload-key.jks")) | Set-Clipboard`
+3. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret**. Add:
+   - `ANDROID_KEYSTORE_BASE64`: the base64 text from step 2
+   - `ANDROID_KEYSTORE_PASSWORD`: keystore password
+   - `ANDROID_KEY_ALIAS`: `pfip-upload` (or the alias you chose)
+   - `ANDROID_KEY_PASSWORD`: key password
+4. Open **Actions → Mobile Android → Run workflow**, select branch `mobile/capacitor-foundation`, set **Build signed release APK and AAB** to true, and run it.
+5. Open the completed run and download the `pfip-android-release` artifact ZIP. It contains the signed APK and AAB.
+
+The release job intentionally does not run on ordinary pushes or pull requests. The keystore and passwords are never written into the repository. Treat the keystore as critical: losing it can complicate future app updates. For Google Play App Signing, this key is normally your upload key; follow Play Console's enrollment flow and protect the Play app-signing key separately.
 
 ## Data and security decisions
 
