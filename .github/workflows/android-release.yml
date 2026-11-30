@@ -78,11 +78,21 @@ jobs:
               if marker not in s:
                   raise SystemExit("Could not locate Android buildTypes block; inspect generated Gradle file.")
               s = s.replace(marker, "    " + block.replace("\n", "\n    ") + "\n" + marker, 1)
+          build_types_marker = "    buildTypes {"
+          build_types_at = s.find(build_types_marker)
+          if build_types_at < 0:
+              raise SystemExit("Could not locate Android buildTypes block.")
           release_marker = "        release {"
-          if release_marker not in s:
-              raise SystemExit("Could not locate release build type in Android Gradle file.")
-          after = s.index(release_marker) + len(release_marker)
-          s = s[:after] + "\n            signingConfig signingConfigs.release" + s[after:]
+          release_at = s.find(release_marker, build_types_at + len(build_types_marker))
+          if release_at < 0:
+              raise SystemExit("Could not locate release build type inside buildTypes.")
+          after = release_at + len(release_marker)
+          release_end = s.find("\n        }", after)
+          if release_end < 0:
+              raise SystemExit("Could not locate end of release build type.")
+          release_block = s[after:release_end]
+          if "signingConfig signingConfigs.release" not in release_block:
+              s = s[:after] + "\n            signingConfig signingConfigs.release" + s[after:]
           p.write_text(s)
           PY
       - name: Build signed release APK and AAB
