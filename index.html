@@ -581,14 +581,21 @@ function blankPersonalData(){
  x.settings={theme:"light",accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null};
  return x;
 }
-function startDemoMode(){
+async function detachCloudSession(){
+ if(cloudSaveTimer){clearTimeout(cloudSaveTimer);cloudSaveTimer=null}
+ if(cloudUser&&cloudApi){try{await cloudApi.authMod.signOut(cloudApi.auth)}catch(e){console.warn("Cloud sign-out:",e)}}
+ cloudUser=null;
+}
+async function startDemoMode(){
+ await detachCloudSession();
  workspaceMode="DEMO";localStorage.setItem("PFIP_ACTIVE_WORKSPACE","DEMO");
  try{data=JSON.parse(localStorage.getItem(DEMO_KEY)||"null")}catch(e){data=null}
  if(!data){data=clone(DEMO);seedHistory()}else upgrade();
  data.mode="DEMO";localStorage.setItem(DEMO_KEY,JSON.stringify(data));
  activateWorkspace();
 }
-function startOfflineMode(){
+async function startOfflineMode(){
+ await detachCloudSession();
  workspaceMode="OFFLINE";localStorage.setItem("PFIP_ACTIVE_WORKSPACE","OFFLINE");
  try{data=JSON.parse(localStorage.getItem(OFFLINE_KEY)||"null")}catch(e){data=null}
  if(!data){
@@ -663,12 +670,20 @@ async function syncCloudData(){
  if(workspaceMode!=="CLOUD"||!cloudUser||cloudBusy)return;
  cloudBusy=true;
  try{
-  const a=await initCloud(),uid=cloudUser.uid,json=JSON.stringify(data),size=600000;
-  const parts=[];for(let i=0;i<json.length;i+=size)parts.push(json.slice(i,i+size));
+  const a=await initCloud(),uid=cloudUser.uid,json=JSON.stringify(data),encoder=new TextEncoder(),decoder=new TextDecoder(),size=600000;
+  const parts=[];let chunk="",bytes=0;
+  for(const ch of json){const nbytes=encoder.encode(ch).length;if(bytes+nbytes>size&&chunk){parts.push(chunk);chunk="";bytes=0}chunk+=ch;bytes+=nbytes}
+  if(chunk||!parts.length)parts.push(chunk);
+  if(parts.length>400)throw Error("Workspace exceeds the safe cloud backup size. Export JSON and reduce large embedded records before syncing.");
   const base=a.dbMod.collection(a.db,"users",uid,"privateData","workspace","parts");
-  const old=await a.dbMod.getDocs(base),batch=a.dbMod.writeBatch(a.db);
-  old.docs.forEach(d=>batch.delete(d.ref));
-  parts.forEach((chunk,i)=>batch.set(a.dbMod.doc(base,String(i)),{chunk}));
+  const old=await a.dbMod.getDocs(base);
+  for(let i=0;i<old.docs.length;i+=450){
+   const deletion=a.dbMod.writeBatch(a.db);
+   old.docs.slice(i,i+450).forEach(d=>deletion.delete(d.ref));
+   await deletion.commit();
+  }
+  const batch=a.dbMod.writeBatch(a.db);
+  parts.forEach((part,i)=>batch.set(a.dbMod.doc(base,String(i)),{chunk:part}));
   batch.set(a.dbMod.doc(a.db,"users",uid,"privateData","workspace"),{format:1,parts:parts.length,updatedAt:a.dbMod.serverTimestamp()});
   await batch.commit();setCloudStatus("Cloud saved · "+new Date().toLocaleTimeString());
  }finally{cloudBusy=false}
@@ -1163,6 +1178,7 @@ function exportJSON(){
 async function importJSON(ev){
  const f=ev.target.files[0];if(!f)return;
  try{
+  if(workspaceMode==="DEMO")throw Error("JSON personal backups cannot be imported into the fictional Demo workspace. Switch to Offline Personal or Personal Cloud first.");
   const x=JSON.parse(await f.text());
   const validation=validateBackupData(x);if(!validation.ok)throw Error(validation.reason);
   if(!confirm("Replace all current data with this backup? Export your current records first if needed."))return;
