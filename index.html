@@ -284,6 +284,66 @@ img,svg,canvas,iframe{max-width:100%}.table-wrap{max-width:100%;overflow-x:auto;
 #cloudStatus{font-size:11px;color:var(--muted);max-width:180px}
 @media(max-width:700px){.mode-cards{grid-template-columns:1fr}.mode-dialog{padding:16px}.mode-form{grid-template-columns:1fr}.mode-form .wide{grid-column:auto}}
 
+
+/* V2.7.4 mobile layout repair + dark-first defaults */
+@media(max-width:900px){
+  .layout{display:flex!important;flex-direction:column!important;width:100%;min-width:0}
+  .layout>nav#nav{
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:stretch;gap:8px;width:100%;max-width:100%;min-width:0;
+    padding:8px 10px;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    border-right:0;border-bottom:1px solid var(--line);
+  }
+  .layout>nav#nav .nav-group{
+    display:flex;flex:0 0 270px;flex-direction:column;min-width:270px;
+    max-width:270px;width:270px;margin:0;padding:0 8px 0 0;
+    border:0;border-right:1px solid var(--line);
+  }
+  .layout>nav#nav .nav-group-head{display:flex;flex:0 0 auto;width:100%}
+  .layout>nav#nav .nav-parent{width:auto;min-width:0;flex:1}
+  .layout>nav#nav .nav-subtabs{
+    display:flex!important;flex-direction:row;flex-wrap:nowrap;gap:5px;
+    max-width:100%;margin:5px 0 0;padding:0 0 5px;border:0;
+    overflow-x:auto;overflow-y:hidden;max-height:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .layout>nav#nav .nav-subtabs[hidden]{display:none!important}
+  .layout>nav#nav .nav-subtab{
+    display:inline-flex;flex:0 0 auto;width:auto;min-width:max-content;
+    min-height:36px;margin:0;padding:7px 9px;white-space:nowrap;
+  }
+  .layout>nav#nav>.nav-standalone{
+    display:inline-flex;align-items:center;flex:0 0 auto;width:auto;
+    min-width:max-content;min-height:40px;margin:0;white-space:nowrap;
+  }
+  .layout>main{width:100%;max-width:100%;min-width:0;margin:0;padding:14px}
+}
+@media(max-width:600px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  header{width:100%;min-width:0;padding:12px;gap:10px}
+  header>div:first-child{min-width:0;max-width:100%}
+  header .toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0;gap:7px}
+  header .toolbar>*{min-width:0;max-width:100%}
+  header .toolbar #modeLabel,header .toolbar #cloudStatus{grid-column:1/-1}
+  header .toolbar button{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .layout>main{padding:10px!important}
+  .layout>main>.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+  .layout>main>.toolbar label{grid-column:1/-1;width:100%;max-width:none!important}
+  .layout>main>.toolbar .spacer{display:none}
+  .layout>main>.toolbar button{width:100%;min-width:0;min-height:42px}
+  #content,.content,main>*{min-width:0;max-width:100%}
+  #content{overflow-wrap:anywhere}
+  .grid,.two,.visual-grid,.fire-grid{grid-template-columns:minmax(0,1fr)!important}
+  .section,.card,.panel,.visual-panel{min-width:0;max-width:100%}
+  iframe{display:block;width:100%!important;max-width:100%!important}
+  .table-wrap{width:100%;max-width:100%;overflow-x:auto}
+}
+@media(max-width:380px){
+  header .toolbar{grid-template-columns:minmax(0,1fr)}
+  header .toolbar #modeLabel,header .toolbar #cloudStatus{grid-column:auto}
+}
+
 </style>
 </head>
 <body>
@@ -417,7 +477,7 @@ const DEMO={
   notes:"Fictional learning example only."
  },
  marketNotes:[{title:"Demo market observation",detail:"Fictional sample. Not a live quote or news report."}],
- history:[],transactions:[],valuations:[],estateAssets:[],taxInputs:{},trustRecords:[],settings:{theme:"light",accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null}
+ history:[],transactions:[],valuations:[],estateAssets:[],taxInputs:{},trustRecords:[],settings:{theme:"dark",accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null}
 };
 
 let data=null,activeTab="overview",overviewNavExpanded=true;
@@ -578,7 +638,7 @@ function blankPersonalData(){
  x.estate={deceased:"",survivor:"",children:0,rrspValue:0,rrspTransferQualifies:false,nonRegisteredValue:0,nonRegisteredACB:0,otherProbateAssets:0,probateEstateUnplanned:0,probateEstatePlanned:0,spouseTransferQualifies:false,assumedEffectiveTaxRate:0,assumedCapitalGainInclusion:50,willStatus:"Not entered",executor:"",guardians:"",beneficiaryReview:"Not reviewed",notes:""};
  x.goals={currentAge:0,retirementAge:65,retirementSpending:0,plannedAnnualContribution:0,inflation:2.5,withdrawalRate:4,expectedReturn:6,fatFireMultiplier:2};
  x.tax={country:"Canada",province:"Ontario",taxYear:new Date().getFullYear()};
- x.settings={theme:"light",accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null};
+ x.settings={theme:"dark",accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null};
  return x;
 }
 async function detachCloudSession(){
@@ -1188,8 +1248,8 @@ async function importJSON(ev){
  ev.target.value="";
 }
 function upgrade(){
- data.settings=data.settings||{theme:"light",emergencyFundMonths:6};
- if(!data.settings.theme)data.settings.theme="light";
+ data.settings=data.settings||{theme:"dark",emergencyFundMonths:6};
+ if(!data.settings.theme)data.settings.theme="dark";
  if(!data.settings.accentTheme)data.settings.accentTheme="tangerine";
  normalizeAccentTheme();
  if(!data.settings.emergencyFundMonths)data.settings.emergencyFundMonths=6;
