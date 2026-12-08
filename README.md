@@ -1,7 +1,7 @@
-# **PFIP V2.6 — README / User Guide**
+# **PFIP V2.7.3 — README / User Guide**
 
 **Personal Finance & Investment Platform**\
-**Version:** 2.6\
+**Version:** 2.7.3\
 **Platform type:** Offline-first, single-file household finance application
 
 ## **1. Introduction**
@@ -36,7 +36,7 @@ PFIP is intended for personal financial organization, analysis and planning. It 
 
 ### **How to open PFIP**
 
-1. Save the file `Dashboard.html` to your computer.
+1. Save the file `index.html` to your computer.
 2. Locate the downloaded file.
 3. Double-click the HTML file or right-click and select your preferred browser.
 4. PFIP will open in your browser.
@@ -57,7 +57,51 @@ This means:
 
 **Always maintain a separate backup of your financial records.**
 
-## **3. Platform Modules**
+
+## **3. Workspace choices: Demo, Offline Personal and Personal Cloud**
+
+When PFIP opens, choose one of three separate workspaces:
+
+### **Online Demo**
+- No account or login is required.
+- Uses fictional sample household records.
+- Demo changes are saved separately in this browser and do not overwrite Offline Personal or Personal Cloud records.
+- The demo is for exploring the application, not for recording real financial information.
+
+### **Offline Personal**
+- No account, Firebase connection or cloud service is required for household records.
+- Your personal data is stored in this browser profile using local storage.
+- The data is not encrypted by PFIP. Anyone with access to your unlocked browser profile may be able to access it.
+- Data does not automatically move between browsers or devices. Clearing browser data can permanently remove it.
+- Use **Export JSON** regularly and keep backups in a secure location.
+
+### **Personal Cloud**
+- Requires an account using email and password.
+- PFIP uses Firebase Authentication and stores the household workspace under the signed-in Firebase user ID.
+- Cloud sign-in uses session persistence in the browser; sign out when using a shared device.
+- Changes are saved to Firestore after a short debounce. The cloud status in the header reports save activity.
+- A new cloud account starts with a blank personal workspace, not the fictional demo records.
+- Use **Export JSON** regularly. Cloud sync is not a substitute for an independent backup.
+
+### **Firebase project setup (administrator)**
+Before Personal Cloud can work, the project owner must:
+1. In Firebase Console, open **Authentication → Sign-in method** and enable **Email/Password**.
+2. Create a **Cloud Firestore** database.
+3. Deploy the repository's `firestore.rules` rules file. Do not use open test-mode rules in production.
+4. Add the deployed site's domain to Firebase Authentication's authorized domains.
+5. Confirm Firestore is in the intended data-residency region before storing real financial records.
+
+The web configuration embedded in `index.html` identifies the Firebase project; it is not an Admin SDK credential. Never put a Firebase service-account private key in this repository or browser code.
+
+### **Cloud privacy and risk**
+Personal Cloud sends household financial records to Google Firebase/Cloud Firestore. Firebase project administrators and anyone who gains access to the user's account may be able to access those records. Risks include phishing or password reuse, compromised email accounts, shared or unattended devices, third-party service outages, misconfiguration, and legal or jurisdictional data-processing considerations. PFIP does not enable Google Analytics. Use a unique password, protect your email account, sign out on shared devices, and retain secure offline JSON backups.
+
+The cloud workspace is protected by Firestore rules that restrict a user's data path to that user's authenticated UID. Security rules must be deployed and tested before the cloud feature is used with real financial data. Client-side Firebase configuration is not a security boundary.
+
+### **Switching and data separation**
+Use **Switch workspace** in the header to return to the workspace chooser. Demo and Offline Personal data use separate local-storage keys. Personal Cloud data is fetched for the authenticated user. Signing out clears the personal workspace from the visible app screen; it does not delete the cloud copy. Do not use a shared browser profile for sensitive financial records.
+
+## **4. Platform Modules**
 
 PFIP V2.6 includes 13 main modules.
 
@@ -417,7 +461,7 @@ It includes:
 
 Use Settings periodically to review your assumptions and protect your records.
 
-## **4. Financial Snapshot Management**
+## **5. Financial Snapshot Management**
 
 A financial snapshot is a dated record of your household's financial position.
 
@@ -454,7 +498,7 @@ A snapshot records a financial summary. It does not replace a complete household
 
 Saving again on the same date updates the snapshot for that date.
 
-## **5. Backup and Restore**
+## **6. Backup and Restore**
 
 PFIP provides a full household JSON export and restore feature.
 
@@ -488,7 +532,7 @@ These features have separate storage and backup mechanisms.
 
 If you use them, export their backups separately.
 
-## **6. Data Privacy and Security**
+## **7. Data Privacy and Security**
 
 PFIP is designed as an offline-first application for personal use.
 
@@ -521,7 +565,7 @@ The document vault uses a separate encryption mechanism. This does not mean that
 - Lock the document vault after use.
 - Maintain separate backups of important original documents.
 
-## **7. Recommended Usage Routine**
+## **8. Recommended Usage Routine**
 
 For better financial record keeping, follow a regular schedule.
 
@@ -561,7 +605,7 @@ For better financial record keeping, follow a regular schedule.
 5. Open PFIP on the new device.
 6. Restore the relevant data using the corresponding restore features.
 
-## **8. Troubleshooting**
+## **9. Troubleshooting**
 
 ### **PFIP does not open**
 
@@ -601,7 +645,7 @@ For better financial record keeping, follow a regular schedule.
 - Run alternative scenarios.
 - Compare important figures with an independent calculator.
 
-## **9. Important Disclaimer**
+## **10. Important Disclaimer**
 
 PFIP is provided as a personal financial organization and planning tool.
 
@@ -619,7 +663,7 @@ Users are responsible for verifying the accuracy of their entered information an
 
 Consult qualified financial, tax, insurance or legal professionals before making important financial decisions.
 
-## **10. PFIP V2.6 — What's New**
+## **11. PFIP V2.7.3 — What's New**
 
 Version 2.6 includes the following improvements:
 
@@ -646,4 +690,4 @@ Remember three important things:
 - **Export household JSON backups** to protect your financial records.
 - **Export encrypted vault backups separately** to protect your stored documents.
 
-**PFIP V2.6 — One platform to organize, track and plan your household financial future.**
+**PFIP V2.7.3 — One platform to organize, track and plan your household financial future.**
