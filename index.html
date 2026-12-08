@@ -707,12 +707,29 @@ async function detachCloudSession(){
  cloudUser=null;
 }
 async function startDemoMode(){
- await detachCloudSession();
- workspaceMode="DEMO";localStorage.setItem("PFIP_ACTIVE_WORKSPACE","DEMO");
- try{data=JSON.parse(localStorage.getItem(DEMO_KEY)||"null")}catch(e){data=null}
- if(!data){data=clone(DEMO);seedHistory()}else upgrade();
- data.mode="DEMO";localStorage.setItem(DEMO_KEY,JSON.stringify(data));
- activateWorkspace();
+ const button=document.querySelector('#modeGate .mode-card button');
+ if(button){button.disabled=true;button.textContent="Opening Demo…"}
+ try{
+  await detachCloudSession();
+  workspaceMode="DEMO";
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(DEMO_KEY)||"null")}catch(e){console.warn("[PFIP] Ignoring invalid saved demo data:",e)}
+  data=saved&&typeof saved==="object"&&!Array.isArray(saved)?saved:clone(DEMO);
+  if(!saved)seedHistory();
+  upgrade();
+  data.mode="DEMO";
+  localStorage.setItem(DEMO_KEY,JSON.stringify(data));
+  localStorage.setItem("PFIP_ACTIVE_WORKSPACE","DEMO");
+  activateWorkspace();
+ }catch(e){
+  console.error("[PFIP] Could not open Demo:",e);
+  const status=document.getElementById("pfipRuntimeStatus");
+  if(status){status.textContent="Could not open Demo: "+(e&&e.message?e.message:String(e));status.hidden=false;status.setAttribute("role","alert")}
+  const gate=document.getElementById("modeGate");
+  if(gate)gate.hidden=false;
+ }finally{
+  if(button){button.disabled=false;button.textContent="Open Demo"}
+ }
 }
 async function startOfflineMode(){
  await detachCloudSession();
