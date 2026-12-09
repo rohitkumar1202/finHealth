@@ -1,16 +1,16 @@
-# **PFIP V2.7.3 — README / User Guide**
+# **FinHealth V2.7.3 — README / User Guide**
 
-**Personal Finance & Investment Platform**\
+**FinHealth**\
 **Version:** 2.7.3\
 **Platform type:** Offline-first, single-file household finance application
 
 ## **1. Introduction**
 
-PFIP (Personal Finance & Investment Platform) is a personal household finance management and investment planning application designed to bring financial records, investment tracking, retirement planning and wealth management into one place.
+FinHealth (FinHealth) is a personal household finance management and investment planning application designed to bring financial records, investment tracking, retirement planning and wealth management into one place.
 
 The application runs directly in a modern web browser using a single HTML file. It does not require a user account or subscription to use its core household finance features.
 
-PFIP helps users:
+FinHealth helps users:
 
 - Track household income and expenses.
 - Monitor assets, liabilities and net worth.
@@ -23,7 +23,7 @@ PFIP helps users:
 - Maintain encrypted copies of important documents.
 - Review market information and financial news.
 
-PFIP is intended for personal financial organization, analysis and planning. It is not a bank, brokerage, tax filing service or professional financial advisory service.
+FinHealth is intended for personal financial organization, analysis and planning. It is not a bank, brokerage, tax filing service or professional financial advisory service.
 
 ## **2. Installation and Getting Started**
 
@@ -34,25 +34,25 @@ PFIP is intended for personal financial organization, analysis and planning. It 
 - JavaScript enabled.
 - Internet connection for online market data and financial news features.
 
-### **How to open PFIP**
+### **How to open FinHealth**
 
 1. Save the file `index.html` to your computer.
 2. Locate the downloaded file.
 3. Double-click the HTML file or right-click and select your preferred browser.
-4. PFIP will open in your browser.
+4. FinHealth will open in your browser.
 5. Use the navigation menu to access the different financial modules.
 
 No installation wizard or account registration is required.
 
 ### **Important storage information**
 
-PFIP stores ordinary household financial records in your browser's local storage.
+FinHealth stores ordinary household financial records in your browser's local storage.
 
 This means:
 
 - Your records are associated with the browser and browser profile you use.
-- Opening PFIP in another browser or on another computer does not automatically transfer your data.
-- Clearing browser data may delete your PFIP records.
+- Opening FinHealth in another browser or on another computer does not automatically transfer your data.
+- Clearing browser data may delete your FinHealth records.
 - You should regularly export backups.
 
 **Always maintain a separate backup of your financial records.**
@@ -60,7 +60,7 @@ This means:
 
 ## **3. Workspace choices: Demo, Offline Personal and Personal Cloud**
 
-When PFIP opens, choose one of three separate workspaces:
+When FinHealth opens, choose one of three separate workspaces:
 
 ### **Online Demo**
 - No account or login is required.
@@ -71,13 +71,13 @@ When PFIP opens, choose one of three separate workspaces:
 ### **Offline Personal**
 - No account, Firebase connection or cloud service is required for household records.
 - Your personal data is stored in this browser profile using local storage.
-- The data is not encrypted by PFIP. Anyone with access to your unlocked browser profile may be able to access it.
+- The data is not encrypted by FinHealth. Anyone with access to your unlocked browser profile may be able to access it.
 - Data does not automatically move between browsers or devices. Clearing browser data can permanently remove it.
 - Use **Export JSON** regularly and keep backups in a secure location.
 
 ### **Personal Cloud**
 - Requires an account using email and password.
-- PFIP uses Firebase Authentication and stores the household workspace under the signed-in Firebase user ID.
+- FinHealth uses Firebase Authentication and stores the household workspace under the signed-in Firebase user ID.
 - Cloud sign-in uses session persistence in the browser; sign out when using a shared device.
 - Changes are saved to Firestore after a short debounce. The cloud status in the header reports save activity.
 - A new cloud account starts with a blank personal workspace, not the fictional demo records.
@@ -94,7 +94,7 @@ Before Personal Cloud can work, the project owner must:
 The web configuration embedded in `index.html` identifies the Firebase project; it is not an Admin SDK credential. Never put a Firebase service-account private key in this repository or browser code.
 
 ### **Cloud privacy and risk**
-Personal Cloud sends household financial records to Google Firebase/Cloud Firestore. Firebase project administrators and anyone who gains access to the user's account may be able to access those records. Risks include phishing or password reuse, compromised email accounts, shared or unattended devices, third-party service outages, misconfiguration, and legal or jurisdictional data-processing considerations. PFIP does not enable Google Analytics. Use a unique password, protect your email account, sign out on shared devices, and retain secure offline JSON backups.
+Personal Cloud sends household financial records to Google Firebase/Cloud Firestore. Firebase project administrators and anyone who gains access to the user's account may be able to access those records. Risks include phishing or password reuse, compromised email accounts, shared or unattended devices, third-party service outages, misconfiguration, and legal or jurisdictional data-processing considerations. FinHealth does not enable Google Analytics. Use a unique password, protect your email account, sign out on shared devices, and retain secure offline JSON backups.
 
 The cloud workspace is protected by Firestore rules that restrict a user's data path to that user's authenticated UID. Security rules must be deployed and tested before the cloud feature is used with real financial data. Client-side Firebase configuration is not a security boundary.
 
@@ -103,11 +103,11 @@ Use **Switch workspace** in the header to return to the workspace chooser. Demo 
 
 ## **4. Platform Modules**
 
-PFIP V2.6 includes 13 main modules.
+FinHealth V2.6 includes 13 main modules.
 
 ### **3.1 Financial Overview**
 
-The Financial Overview is the main dashboard of PFIP.
+The Financial Overview is the main dashboard of FinHealth.
 
 It provides a consolidated view of your household financial position, including:
 
@@ -172,7 +172,7 @@ You can organize information about:
 
 Keep policy amounts, premiums, renewal dates and beneficiary information accurate.
 
-PFIP is a record-keeping tool and does not independently determine whether your insurance coverage is sufficient.
+FinHealth is a record-keeping tool and does not independently determine whether your insurance coverage is sufficient.
 
 ### **3.5 Assets & Net Worth**
 
@@ -440,7 +440,7 @@ Typical documents may include:
 - The vault is separate from the household JSON backup.
 - Use the vault's own encrypted backup export feature.
 - Keep your passphrase safe.
-- If you lose the passphrase, PFIP cannot recover your encrypted documents.
+- If you lose the passphrase, FinHealth cannot recover your encrypted documents.
 - Keep an additional secure copy of important original documents.
 - The vault supports files up to its configured 25 MB per-file limit.
 - Browser support for Web Crypto and IndexedDB is required.
@@ -465,7 +465,7 @@ Use Settings periodically to review your assumptions and protect your records.
 
 A financial snapshot is a dated record of your household's financial position.
 
-PFIP allows you to save snapshots from the main dashboard or Settings.
+FinHealth allows you to save snapshots from the main dashboard or Settings.
 
 A snapshot may include:
 
@@ -500,7 +500,7 @@ Saving again on the same date updates the snapshot for that date.
 
 ## **6. Backup and Restore**
 
-PFIP provides a full household JSON export and restore feature.
+FinHealth provides a full household JSON export and restore feature.
 
 ### **Exporting a backup**
 
@@ -512,13 +512,13 @@ PFIP provides a full household JSON export and restore feature.
 
 ### **Restoring a backup**
 
-1. Open PFIP.
+1. Open FinHealth.
 2. Open Settings.
 3. Select Restore JSON Backup.
 4. Choose the previously exported JSON file.
 5. Confirm the restore operation.
 
-**Warning:** Restoring a backup replaces the current household PFIP data. Export your current records before restoring an older backup.
+**Warning:** Restoring a backup replaces the current household FinHealth data. Export your current records before restoring an older backup.
 
 ### **What is excluded from the household JSON backup?**
 
@@ -534,25 +534,25 @@ If you use them, export their backups separately.
 
 ## **7. Data Privacy and Security**
 
-PFIP is designed as an offline-first application for personal use.
+FinHealth is designed as an offline-first application for personal use.
 
 However, users should understand the difference between ordinary browser storage and encrypted vault storage.
 
 ### **Ordinary household data**
 
-Ordinary PFIP household records are stored in browser local storage.
+Ordinary FinHealth household records are stored in browser local storage.
 
-They are not encrypted by PFIP.
+They are not encrypted by FinHealth.
 
 ### **Market API keys**
 
-Market API keys are stored separately in browser storage and are not encrypted by PFIP.
+Market API keys are stored separately in browser storage and are not encrypted by FinHealth.
 
 Avoid using personal API keys on shared or public computers.
 
 ### **Encrypted Document Vault**
 
-The document vault uses a separate encryption mechanism. This does not mean that the entire PFIP application or all household financial records are encrypted.
+The document vault uses a separate encryption mechanism. This does not mean that the entire FinHealth application or all household financial records are encrypted.
 
 ### **Recommended security practices**
 
@@ -602,12 +602,12 @@ For better financial record keeping, follow a regular schedule.
 2. Export the separate encrypted vault backup if used.
 3. Export market data separately if needed.
 4. Save all backup files in a secure location.
-5. Open PFIP on the new device.
+5. Open FinHealth on the new device.
 6. Restore the relevant data using the corresponding restore features.
 
 ## **9. Troubleshooting**
 
-### **PFIP does not open**
+### **FinHealth does not open**
 
 - Confirm that the HTML file was downloaded completely.
 - Open it using a modern browser.
@@ -634,7 +634,7 @@ For better financial record keeping, follow a regular schedule.
 - Check that the passphrase is exactly correct.
 - Confirm that you are using the same vault backup.
 - Check browser support for Web Crypto and IndexedDB.
-- Remember that PFIP cannot recover a lost passphrase.
+- Remember that FinHealth cannot recover a lost passphrase.
 
 ### **Investment projections seem incorrect**
 
@@ -647,11 +647,11 @@ For better financial record keeping, follow a regular schedule.
 
 ## **10. Important Disclaimer**
 
-PFIP is provided as a personal financial organization and planning tool.
+FinHealth is provided as a personal financial organization and planning tool.
 
 The application may use simplified formulas, assumptions and estimates. It does not guarantee investment performance or financial outcomes.
 
-Nothing in PFIP should be considered individualized:
+Nothing in FinHealth should be considered individualized:
 
 - Investment advice.
 - Tax advice.
@@ -663,7 +663,7 @@ Users are responsible for verifying the accuracy of their entered information an
 
 Consult qualified financial, tax, insurance or legal professionals before making important financial decisions.
 
-## **11. PFIP V2.7.3 — What's New**
+## **11. FinHealth V2.7.3 — What's New**
 
 Version 2.6 includes the following improvements:
 
@@ -682,7 +682,7 @@ Version 2.6 includes the following improvements:
 
 ## **Final Recommendation**
 
-PFIP works best when financial records are updated consistently and backups are maintained regularly.
+FinHealth works best when financial records are updated consistently and backups are maintained regularly.
 
 Remember three important things:
 
@@ -690,4 +690,4 @@ Remember three important things:
 - **Export household JSON backups** to protect your financial records.
 - **Export encrypted vault backups separately** to protect your stored documents.
 
-**PFIP V2.7.3 — One platform to organize, track and plan your household financial future.**
+**FinHealth V2.7.3 — One platform to organize, track and plan your household financial future.**
