@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -597,7 +597,7 @@ const DEMO={
   notes:"Fictional learning example only."
  },
  marketNotes:[{title:"Demo market observation",detail:"Fictional sample. Not a live quote or news report."}],
- history:[],transactions:[],valuations:[],estateAssets:[],taxInputs:{},trustRecords:[],settings:{theme:"dark",accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null}
+ history:[],transactions:[],valuations:[],estateAssets:[],taxInputs:{},trustRecords:[],settings:{theme:"dark",themeDefaultVersion:1,accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null}
 };
 
 let data=null,activeTab="overview",overviewNavExpanded=true;
@@ -721,7 +721,7 @@ function applyPaletteVariables(palette,dark){
 }
 function syncMarketTheme(){
  const frame=document.getElementById("pfipMarketFrame");if(!frame||!frame.contentWindow||!data)return;
- const palette=ACCENT_THEMES[data.settings.accentTheme]||ACCENT_THEMES.tangerine;const mode=data.settings.theme||"light";const dark=mode==="dark"||(mode==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+ const palette=ACCENT_THEMES[data.settings.accentTheme]||ACCENT_THEMES.tangerine;const mode=data.settings.theme||"dark";const dark=mode==="dark"||(mode==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
  try{frame.contentWindow.postMessage({type:"pfip-theme-updated",theme:dark?"dark":"light",accent:palette.accent,accentStrong:palette.strong,palette:{...palette}},"*")}catch(e){}
 }
 function applyTheme(){
@@ -758,7 +758,7 @@ function blankPersonalData(){
  x.estate={deceased:"",survivor:"",children:0,rrspValue:0,rrspTransferQualifies:false,nonRegisteredValue:0,nonRegisteredACB:0,otherProbateAssets:0,probateEstateUnplanned:0,probateEstatePlanned:0,spouseTransferQualifies:false,assumedEffectiveTaxRate:0,assumedCapitalGainInclusion:50,willStatus:"Not entered",executor:"",guardians:"",beneficiaryReview:"Not reviewed",notes:""};
  x.goals={currentAge:0,retirementAge:65,retirementSpending:0,plannedAnnualContribution:0,inflation:2.5,withdrawalRate:4,expectedReturn:6,fatFireMultiplier:2};
  x.tax={country:"Canada",province:"Ontario",taxYear:new Date().getFullYear()};
- x.settings={theme:"dark",accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null};
+ x.settings={theme:"dark",themeDefaultVersion:1,accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null};
  return x;
 }
 async function detachCloudSession(){
@@ -1324,7 +1324,31 @@ function render(){
   if(frame){
    frame.onload=()=>{try{syncMarketTheme();}catch(e){reportPfipRuntimeError("Market Centre theme sync",e);}};
    frame.onerror=()=>reportPfipRuntimeError("Market Centre frame load",new Error("The embedded Market Centre failed to load."));
-   frame.srcdoc=MARKET_MODULE_HTML.replace("</style>","\n/* FinHealth mobile viewport fit */\nhtml,body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}body{padding:10px!important}.section{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}.section-header>*{min-width:0!important;max-width:100%!important}.grid{grid-template-columns:minmax(0,1fr)!important}.card{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}th,td{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important;padding:6px 4px!important;font-size:10px!important}td input{min-width:0!important;width:100%!important}.topbar,.controls{max-width:100%!important;min-width:0!important;flex-wrap:wrap!important}.topbar>*{min-width:0!important;max-width:100%!important}@media(max-width:380px){body{padding:8px!important}h1{font-size:19px!important}.metric{font-size:18px!important}}\n</style>");
+   frame.srcdoc=MARKET_MODULE_HTML.replace("</style>","\n/* FinHealth mobile viewport fit */\nhtml,body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}body{padding:10px!important}.section{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}.section-header>*{min-width:0!important;max-width:100%!important}.grid{grid-template-columns:minmax(0,1fr)!important}.card{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}th,td{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important;padding:6px 4px!important;font-size:10px!important}td input{min-width:0!important;width:100%!important}.topbar,.controls{max-width:100%!important;min-width:0!important;flex-wrap:wrap!important}.topbar>*{min-width:0!important;max-width:100%!important}@media(max-width:380px){body{padding:8px!important}h1{font-size:19px!important}.metric{font-size:18px!important}}\n
+/* V2.7.4 theme regression guard: dark surfaces and readable foregrounds */
+html[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark;background:var(--bg)!important;color:var(--text)!important}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .card,html[data-theme="dark"] .visual-panel,
+html[data-theme="dark"] .metric-card,html[data-theme="dark"] .mode-dialog,html[data-theme="dark"] .mode-card,
+html[data-theme="dark"] .theme-choice,html[data-theme="dark"] .notice,html[data-theme="dark"] .table-wrap{
+ background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important
+}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,html[data-theme="dark"] p,html[data-theme="dark"] label,
+html[data-theme="dark"] th,html[data-theme="dark"] td,html[data-theme="dark"] li,
+html[data-theme="dark"] .muted,html[data-theme="dark"] .small,html[data-theme="dark"] footer{
+ color:var(--text)
+}
+html[data-theme="dark"] .muted,html[data-theme="dark"] .small,html[data-theme="dark"] footer{color:var(--muted)!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
+ background:var(--input)!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;border-color:var(--line)!important
+}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important}
+html[data-theme="dark"] table,html[data-theme="dark"] tbody tr,html[data-theme="dark"] tbody tr:nth-child(even),
+html[data-theme="dark"] tbody tr:hover{background:var(--panel)!important;color:var(--text)!important}
+html[data-theme="dark"] th{background:var(--soft)!important;color:var(--text)!important}
+html[data-theme="dark"] .welcome,html[data-theme="dark"] .fire-welcome{background:var(--soft)!important;color:var(--text)!important;border-color:var(--line)!important}
+html[data-theme="dark"] .welcome span{color:var(--muted)!important}
+</style>");
   }
  }
  if(activeTab==="settings"){const c=document.getElementById("scountry");if(c)c.addEventListener("change",countryChanged)}
@@ -1387,6 +1411,7 @@ async function importJSON(ev){
 function upgrade(){
  data.settings=data.settings||{theme:"dark",emergencyFundMonths:6};
  if(!data.settings.theme)data.settings.theme="dark";
+  if(Number(data.settings.themeDefaultVersion||0)<1){data.settings.theme="dark";data.settings.themeDefaultVersion=1;}
  if(!data.settings.accentTheme)data.settings.accentTheme="tangerine";
  normalizeAccentTheme();
  if(!data.settings.emergencyFundMonths)data.settings.emergencyFundMonths=6;
