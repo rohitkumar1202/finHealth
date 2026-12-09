@@ -719,7 +719,8 @@ function applyPaletteVariables(palette,dark){
  root.style.setProperty("--input",dark?palette.darkInput:(palette.lightInput||"#FFFFFF"));
  root.style.setProperty("--chart-secondary",dark?"#E6B65B":"#D99A37");
 }
-function syncMarketView(){const frame=document.getElementById("pfipMarketFrame");if(frame?.contentWindow){const keys=readProviderKeys();frame.contentWindow.postMessage({type:"pfip-provider-keys-updated",keys:{...keys,cloud:workspaceMode==="CLOUD"}},"*");frame.contentWindow.postMessage({type:"pfip-market-view",view:activeTab==="news"?"news":"markets"},"*");}}\nfunction syncMarketTheme(){
+function syncMarketView(){const frame=document.getElementById("pfipMarketFrame");if(frame?.contentWindow){const keys=readProviderKeys();frame.contentWindow.postMessage({type:"pfip-provider-keys-updated",keys:{...keys,cloud:workspaceMode==="CLOUD"}},"*");frame.contentWindow.postMessage({type:"pfip-market-view",view:activeTab==="news"?"news":"markets"},"*");}}
+function syncMarketTheme(){
  const frame=document.getElementById("pfipMarketFrame");if(!frame||!frame.contentWindow||!data)return;
  const palette=ACCENT_THEMES[data.settings.accentTheme]||ACCENT_THEMES.tangerine;const mode=data.settings.theme||"dark";const dark=mode==="dark"||(mode==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
  try{frame.contentWindow.postMessage({type:"pfip-theme-updated",theme:dark?"dark":"light",accent:palette.accent,accentStrong:palette.strong,palette:{...palette}},"*")}catch(e){}
@@ -1197,7 +1198,9 @@ function saveEstateChecklist(){
  Object.assign(data.estate,{willStatus:ewill.value,executor:eexecutor.value,guardians:eguard.value,beneficiaryReview:eben.value,notes:enotes.value});
  saveAndRender();
 }
-function marketsPage(){return marketWorkspacePage("markets")}\nfunction newsPage(){return marketWorkspacePage("news")}\nfunction marketWorkspacePage(view){const title=view==="news"?"Financial News":"Markets";const description=view==="news"?"Financial headlines, economic developments and market research.":"Market data, investment instruments, fixed income and macroeconomic indicators.";return `<h2>${title}</h2><p class="muted">${description}</p><iframe id="pfipMarketFrame" title="${title}" style="display:block;width:100%;height:2400px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>`}
+function marketsPage(){return marketWorkspacePage("markets")}
+function newsPage(){return marketWorkspacePage("news")}
+function marketWorkspacePage(view){const title=view==="news"?"Financial News":"Markets";const description=view==="news"?"Financial headlines, economic developments and market research.":"Market data, investment instruments, fixed income and macroeconomic indicators.";return `<h2>${title}</h2><p class="muted">${description}</p><iframe id="pfipMarketFrame" title="${title}" style="display:block;width:100%;height:2400px;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>`}
 function toggleTheme(){data.settings.theme=data.settings.theme==="dark"?"light":"dark";save();applyTheme();const b=document.getElementById("themeToggle");if(b)b.textContent=data.settings.theme==="dark"?"☀ Light":"☾ Dark"}
 function subdivisionOptions(country,selected){const cfg=COUNTRY_CONFIG[country]||COUNTRY_CONFIG.Canada;return `<option value="">Select ${cfg.label.toLowerCase()}</option>`+cfg.items.map(x=>`<option value="${html(x)}" ${x===selected?"selected":""}>${html(x)}</option>`).join("")}
 function countryChanged(){const c=document.getElementById("scountry").value,cfg=COUNTRY_CONFIG[c];const sub=document.getElementById("sprovince"),label=document.getElementById("subdivisionLabel");const previous=data.profile.country===c?data.profile.province:"";sub.innerHTML=subdivisionOptions(c,COUNTRY_CONFIG[c].items.includes(previous)?previous:"");label.textContent=cfg.label;document.getElementById("scurrency").value=cfg.currency}
