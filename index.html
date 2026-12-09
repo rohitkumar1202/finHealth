@@ -16,6 +16,7 @@ nav{background:var(--panel);border-right:1px solid var(--line);padding:12px 9px}
 nav button{display:block;width:100%;text-align:left;margin:3px 0;background:transparent;color:var(--text);padding:9px 10px}
 nav button.active,nav button:hover{background:var(--soft);color:var(--accent)}
 main{padding:22px;max-width:1550px;width:100%;margin:auto}
+.main-column{min-width:0}.main-navigation{padding:12px 22px 0;max-width:1594px;margin:0 auto}.main-navigation button{margin:0}
 button,input,select,textarea{font:inherit}button{border:0;border-radius:7px;padding:9px 13px;background:var(--accent);color:white;cursor:pointer}
 button.secondary{background:var(--soft);color:var(--text)}button.danger{background:#a83232;color:white}
 input,select,textarea{padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--text);max-width:100%;width:100%}
@@ -121,7 +122,7 @@ html[data-theme="dark"] .primary-action{background:#477fc3!important;color:#fff!
 .table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .table-wrap table{min-width:680px}
 @media(max-width:950px){.layout{grid-template-columns:1fr}.layout>nav{position:sticky;top:0;z-index:10;box-shadow:0 4px 14px rgba(20,42,72,.08)}nav{padding:8px;gap:5px}nav button{display:inline-flex;align-items:center;min-height:40px;margin:0;padding:9px 12px}.layout>main{min-width:0}}
-@media(max-width:600px){body{font-size:14px}header{padding:16px;border-radius:0 0 14px 14px}header h1{font-size:17px}header .toolbar{width:100%;gap:6px}header .toolbar button{flex:1;font-size:12px;padding:8px 6px}.layout>main{padding:12px}.toolbar label{max-width:100%!important;width:100%}.grid,.two,.visual-grid{grid-template-columns:1fr}.visual-panel{padding:13px}.settings-actions{align-items:flex-start}.settings-actions .primary-action{width:100%}.simulator-launch .primary-action{width:100%}.table-wrap table{min-width:640px}}
+@media(max-width:600px){.main-navigation{padding:10px 12px 0}body{font-size:14px}header{padding:16px;border-radius:0 0 14px 14px}header h1{font-size:17px}header .toolbar{width:100%;gap:6px}header .toolbar button{flex:1;font-size:12px;padding:8px 6px}.layout>main{padding:12px}.toolbar label{max-width:100%!important;width:100%}.grid,.two,.visual-grid{grid-template-columns:1fr}.visual-panel{padding:13px}.settings-actions{align-items:flex-start}.settings-actions .primary-action{width:100%}.simulator-launch .primary-action{width:100%}.table-wrap table{min-width:640px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 
@@ -498,7 +499,6 @@ html[data-theme="dark"] #modeGate #cloudForm input::placeholder{
  <div><h1>FinHealth</h1><small>V2.7 · Financial accuracy & reliability release</small></div>
  <div class="toolbar" style="margin:0">
   <span id="modeLabel" class="demo">CHOOSE WORKSPACE</span>
-  <button class="secondary" id="homeButton" onclick="go(\'overview\')" title="Return to Financial Overview" hidden>⌂ Financial Overview</button>
   <span id="cloudStatus" aria-live="polite"></span>
   <button class="secondary" id="workspaceButton" onclick="showModeGate()">Switch workspace</button>
   <button class="secondary" id="signOutButton" onclick="cloudSignOut()" hidden>Sign out</button>
@@ -510,6 +510,8 @@ html[data-theme="dark"] #modeGate #cloudForm input::placeholder{
 </header>
 <div class="layout">
 <nav id="nav"></nav>
+<div class="main-column">
+ <div class="main-navigation"><button class="secondary" id="homeButton" onclick="go(\'overview\')" title="Return to Financial Overview" hidden>⌂ Financial Overview</button></div>
 <main>
  <div class="toolbar">
   <label style="max-width:170px">Snapshot date<input type="date" id="viewDate"></label>
@@ -520,6 +522,7 @@ html[data-theme="dark"] #modeGate #cloudForm input::placeholder{
  <div id="content"></div>
  <footer>FinHealth V2.7.3 · Code-stability build. Offline-first household finance app. Demo household data is fictional. Markets and news require internet access and optional provider keys; quotes may be delayed or unavailable. Tax, Monte Carlo, transaction ledger and encrypted document vault modules are planning tools; verify outputs and keep independent backups. Household JSON backups exclude API keys and the separate encrypted vault. Export backups regularly.</footer>
 </main>
+</div>
 </div>
 <div id="pfipRuntimeStatus" hidden style="margin:10px 22px;padding:10px 12px;border:1px solid #b93838;border-radius:8px;background:#fff0f0;color:#8f2020;font-size:12px" aria-live="assertive"></div>
 <script>
