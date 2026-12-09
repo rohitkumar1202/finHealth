@@ -1324,31 +1324,7 @@ function render(){
   if(frame){
    frame.onload=()=>{try{syncMarketTheme();}catch(e){reportPfipRuntimeError("Market Centre theme sync",e);}};
    frame.onerror=()=>reportPfipRuntimeError("Market Centre frame load",new Error("The embedded Market Centre failed to load."));
-   frame.srcdoc=MARKET_MODULE_HTML.replace("</style>","\n/* FinHealth mobile viewport fit */\nhtml,body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}body{padding:10px!important}.section{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}.section-header>*{min-width:0!important;max-width:100%!important}.grid{grid-template-columns:minmax(0,1fr)!important}.card{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}th,td{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important;padding:6px 4px!important;font-size:10px!important}td input{min-width:0!important;width:100%!important}.topbar,.controls{max-width:100%!important;min-width:0!important;flex-wrap:wrap!important}.topbar>*{min-width:0!important;max-width:100%!important}@media(max-width:380px){body{padding:8px!important}h1{font-size:19px!important}.metric{font-size:18px!important}}\n
-/* V2.7.4 theme regression guard: dark surfaces and readable foregrounds */
-html[data-theme="dark"],html[data-theme="dark"] body{color-scheme:dark;background:var(--bg)!important;color:var(--text)!important}
-html[data-theme="dark"] .panel,html[data-theme="dark"] .card,html[data-theme="dark"] .visual-panel,
-html[data-theme="dark"] .metric-card,html[data-theme="dark"] .mode-dialog,html[data-theme="dark"] .mode-card,
-html[data-theme="dark"] .theme-choice,html[data-theme="dark"] .notice,html[data-theme="dark"] .table-wrap{
- background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important
-}
-html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,
-html[data-theme="dark"] h4,html[data-theme="dark"] p,html[data-theme="dark"] label,
-html[data-theme="dark"] th,html[data-theme="dark"] td,html[data-theme="dark"] li,
-html[data-theme="dark"] .muted,html[data-theme="dark"] .small,html[data-theme="dark"] footer{
- color:var(--text)
-}
-html[data-theme="dark"] .muted,html[data-theme="dark"] .small,html[data-theme="dark"] footer{color:var(--muted)!important}
-html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{
- background:var(--input)!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;border-color:var(--line)!important
-}
-html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important}
-html[data-theme="dark"] table,html[data-theme="dark"] tbody tr,html[data-theme="dark"] tbody tr:nth-child(even),
-html[data-theme="dark"] tbody tr:hover{background:var(--panel)!important;color:var(--text)!important}
-html[data-theme="dark"] th{background:var(--soft)!important;color:var(--text)!important}
-html[data-theme="dark"] .welcome,html[data-theme="dark"] .fire-welcome{background:var(--soft)!important;color:var(--text)!important;border-color:var(--line)!important}
-html[data-theme="dark"] .welcome span{color:var(--muted)!important}
-</style>");
+   frame.srcdoc=MARKET_MODULE_HTML.replace("</style>","\n/* FinHealth mobile viewport fit */\nhtml,body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}body{padding:10px!important}.section{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}.section-header>*{min-width:0!important;max-width:100%!important}.grid{grid-template-columns:minmax(0,1fr)!important}.card{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}th,td{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important;padding:6px 4px!important;font-size:10px!important}td input{min-width:0!important;width:100%!important}.topbar,.controls{max-width:100%!important;min-width:0!important;flex-wrap:wrap!important}.topbar>*{min-width:0!important;max-width:100%!important}@media(max-width:380px){body{padding:8px!important}h1{font-size:19px!important}.metric{font-size:18px!important}}\n</style>");
   }
  }
  if(activeTab==="settings"){const c=document.getElementById("scountry");if(c)c.addEventListener("change",countryChanged)}
