@@ -726,7 +726,7 @@ function syncMarketTheme(){
 }
 function applyTheme(){
  normalizeAccentTheme();
- const mode=data.settings.theme||"light";
+ const mode=data.settings.theme||"dark";
  const dark=mode==="dark"||(mode==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
  const root=document.documentElement;root.dataset.theme=dark?"dark":"light";
  const palette=ACCENT_THEMES[data.settings.accentTheme]||ACCENT_THEMES.tangerine;
