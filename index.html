@@ -394,6 +394,39 @@ html[data-theme="dark"] #modeGate #cloudForm input{
 html[data-theme="dark"] #modeGate #cloudForm input::placeholder{
   color:#b0bdcc!important;-webkit-text-fill-color:#b0bdcc!important;
 }
+
+/* V2.7.3 focused mobile fit: overview, markets host, vault and settings */
+@media(max-width:700px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+  .layout>main,#content{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+  #content{contain:inline-size}
+  #content .fire-welcome,.health-score-card,#content .panel,#content .card,
+  #content .visual-panel,#content .settings-actions,#content .notice{
+    width:100%;max-width:100%;min-width:0
+  }
+  #content .fire-grid{grid-template-columns:minmax(0,1fr)!important}
+  #content .grid,#content .two,#content .visual-grid,#content .calc-result-grid,
+  #content .theme-choice-grid,#content .form-grid{
+    grid-template-columns:minmax(0,1fr)!important
+  }
+  #content .formrow{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px}
+  #content .formrow>* ,#content label{min-width:0!important;width:100%;max-width:100%}
+  #content .api-provider{min-width:0!important;width:100%;max-width:100%}
+  #content .theme-choice{width:100%;min-width:0}
+  #content .vault-item{display:flex;flex-direction:column;align-items:stretch;min-width:0;width:100%}
+  #content .vault-item>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  #content .vault-item>span:last-child{display:flex;flex-wrap:wrap;gap:7px}
+  #content .vault-item button{flex:1 1 135px;min-width:0}
+  #content .table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  #content .table-wrap table{width:max-content;min-width:640px;max-width:none}
+  #content iframe#pfipMarketFrame{width:100%!important;max-width:100%!important;min-width:0!important}
+  #content img,#content svg,#content canvas,#content video{max-width:100%}
+}
+@media(max-width:380px){
+  #content .metric{font-size:19px}
+  #content .settings-actions{gap:8px}
+  #content .settings-actions .primary-action{width:100%}
+}
 </style>
 </head>
 <body>
