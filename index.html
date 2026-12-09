@@ -850,7 +850,7 @@ async function cloudResetPassword(){
 async function enterCloudWorkspace(user){
  cloudUser=user;workspaceMode="CLOUD";localStorage.setItem("PFIP_ACTIVE_WORKSPACE","CLOUD");
  const a=await initCloud(),ref=a.dbMod.doc(a.db,"users",user.uid,"privateData","workspace");
- const keySnap=await a.dbMod.getDoc(a.dbMod.doc(a.db,"users",user.uid,"privateData","providerKeys"));providerKeysCache=keySnap.exists()?{twelve:keySnap.data().twelve||"",fred:keySnap.data().fred||"",currents:keySnap.data().currents||""}:{};
+ const keyRef=a.dbMod.doc(a.db,"users",user.uid,"privateData","providerKeys"),keySnap=await a.dbMod.getDoc(keyRef);if(keySnap.exists()){providerKeysCache={twelve:keySnap.data().twelve||"",fred:keySnap.data().fred||"",currents:keySnap.data().currents||""};}else{let legacyMarket={},legacyNews="";try{legacyMarket=JSON.parse(localStorage.getItem("globalMarketsApiKeys.v1")||"{}")}catch(e){}try{legacyNews=localStorage.getItem("PFIP_CURRENTS_NEWS_KEY_V1")||""}catch(e){}providerKeysCache={twelve:legacyMarket.twelve||"",fred:legacyMarket.fred||"",currents:legacyNews};if(providerKeysCache.twelve||providerKeysCache.fred||providerKeysCache.currents)await a.dbMod.setDoc(keyRef,{...providerKeysCache,updatedAt:a.dbMod.serverTimestamp()});}
  const snap=await a.dbMod.getDoc(ref);
  if(snap.exists()){
   const meta=snap.data();let json="";
