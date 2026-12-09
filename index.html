@@ -344,6 +344,56 @@ img,svg,canvas,iframe{max-width:100%}.table-wrap{max-width:100%;overflow-x:auto;
   header .toolbar #modeLabel,header .toolbar #cloudStatus{grid-column:auto}
 }
 
+
+/* FinHealth cloud authentication: explicit accessible colors in both themes */
+#modeGate,#modeGate .mode-dialog,#cloudForm{
+  color:var(--text)!important;
+}
+#modeGate #cloudForm label,
+#modeGate #cloudForm b,
+#modeGate #cloudForm strong,
+#modeGate #cloudForm p,
+#modeGate #cloudForm .small,
+#modeGate #cloudForm .muted,
+#modeGate #cloudForm h2,
+#modeGate #cloudForm h3{
+  color:var(--text)!important;
+}
+#modeGate #cloudForm input,
+#modeGate #cloudForm input[type="email"],
+#modeGate #cloudForm input[type="password"],
+#modeGate #cloudForm input[type="text"]{
+  display:block!important;width:100%!important;max-width:100%!important;
+  min-height:44px!important;box-sizing:border-box!important;
+  background:var(--input-bg,var(--panel))!important;
+  color:var(--text)!important;
+  -webkit-text-fill-color:var(--text)!important;
+  border:1px solid var(--line)!important;
+  border-radius:8px!important;padding:10px 12px!important;
+  caret-color:var(--text)!important;
+}
+#modeGate #cloudForm input::placeholder{
+  color:var(--muted)!important;opacity:1!important;
+  -webkit-text-fill-color:var(--muted)!important;
+}
+#modeGate #cloudForm input:-webkit-autofill,
+#modeGate #cloudForm input:-webkit-autofill:hover,
+#modeGate #cloudForm input:-webkit-autofill:focus{
+  -webkit-text-fill-color:var(--text)!important;
+  box-shadow:0 0 0 1000px var(--panel) inset!important;
+  caret-color:var(--text)!important;
+}
+#modeGate #cloudForm .notice{
+  color:var(--text)!important;background:var(--soft,var(--panel))!important;
+  border-color:var(--line)!important;
+}
+html[data-theme="dark"] #modeGate #cloudForm input{
+  background:#263447!important;color:#f2f5fa!important;
+  -webkit-text-fill-color:#f2f5fa!important;border-color:#61738b!important;
+}
+html[data-theme="dark"] #modeGate #cloudForm input::placeholder{
+  color:#b0bdcc!important;-webkit-text-fill-color:#b0bdcc!important;
+}
 </style>
 </head>
 <body>
