@@ -498,6 +498,7 @@ html[data-theme="dark"] #modeGate #cloudForm input::placeholder{
  <div><h1>FinHealth</h1><small>V2.7 · Financial accuracy & reliability release</small></div>
  <div class="toolbar" style="margin:0">
   <span id="modeLabel" class="demo">CHOOSE WORKSPACE</span>
+  <button class="secondary" id="homeButton" onclick="go(\'overview\')" title="Return to Financial Overview" hidden>⌂ Financial Overview</button>
   <span id="cloudStatus" aria-live="polite"></span>
   <button class="secondary" id="workspaceButton" onclick="showModeGate()">Switch workspace</button>
   <button class="secondary" id="signOutButton" onclick="cloudSignOut()" hidden>Sign out</button>
@@ -1320,6 +1321,7 @@ function render(){
  document.getElementById("modeLabel").textContent=workspaceMode==="DEMO"?"DEMO MODE":workspaceMode==="CLOUD"?"PERSONAL CLOUD":"OFFLINE PERSONAL";
  applyTheme();
  const tb=document.getElementById("themeToggle");if(tb)tb.textContent=data.settings.theme==="dark"?"☀ Light":"☾ Dark";
+ const home=document.getElementById("homeButton");if(home)home.hidden=activeTab==="overview";
  const pages={overview,income:incomePage,expenses:expensesPage,insurance:insurancePage,assets:assetsPage,investments:investmentsPage,simulator:simulatorPage,tax:taxPage,fire:firePage,estate:estatePage,markets:marketsPage,news:newsPage,vault:vaultPage,settings:settingsPage};
  if(activeTab!=="vault"&&vaultKey)lockVault();
  document.getElementById("content").innerHTML=pages[activeTab]();
