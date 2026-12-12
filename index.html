@@ -950,13 +950,17 @@ function performancePage(){
 }
 function performanceChart(rows){
  if(!rows.length)return '<p class="muted">Add monthly data to build your progress chart.</p>';
- const W=760,H=300,L=74,R=24,T=22,B=48,iw=W-L-R,ih=H-T-B,vals=rows.flatMap(r=>[n(r.income),n(r.expenses),n(r.investments)]),min=Math.min(0,...vals),max=Math.max(1,...vals),range=max-min||1;
- const x=i=>L+(rows.length===1?iw/2:i/(rows.length-1)*iw),y=v=>T+ih-(v-min)/range*ih,colors=["#2d83d7","#e28a35","#25a477"],keys=["income","expenses","investments"];
- const paths=keys.map((k,j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="'+rows.map((r,i)=>x(i).toFixed(1)+','+y(n(r[k])).toFixed(1)).join(" ")+'"/>').join("");
- const dots=keys.map((k,j)=>rows.map((r,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+y(n(r[k])).toFixed(1)+'" r="3.5" fill="'+colors[j]+'"/>').join("")).join("");
- const grid=[0,1,2,3].map(i=>{const v=min+range*i/3,yy=y(v);return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="var(--line)" stroke-dasharray="3 4"/><text x="'+(L-9)+'" y="'+(yy+4)+'" text-anchor="end" fill="var(--muted)" font-size="10">'+(v>=1000?(v/1000).toFixed(0)+'k':v.toFixed(0))+'</text>'}).join("");
+ const W=800,H=320,L=66,R=72,T=24,B=50,iw=W-L-R,ih=H-T-B;
+ const flowMax=Math.max(1,...rows.flatMap(r=>[n(r.income),n(r.expenses)]))*1.15;
+ const invVals=rows.map(r=>n(r.investments)),invMin=Math.min(...invVals),invMax=Math.max(...invVals),invPad=Math.max((invMax-invMin)*.15,Math.max(invMax,1)*.03),lo=Math.max(0,invMin-invPad),hi=invMax+invPad;
+ const x=i=>L+(rows.length===1?iw/2:i/(rows.length-1)*iw),yf=v=>T+ih-(v/flowMax)*ih,yi=v=>T+ih-((v-lo)/(hi-lo||1))*ih;
+ const colors=["#2d83d7","#e28a35","#25a477"];
+ const makeLine=(key,color,yfn)=>'<polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="'+rows.map((r,i)=>x(i).toFixed(1)+','+yfn(n(r[key])).toFixed(1)).join(" ")+'"/>';
+ const paths=makeLine("income",colors[0],yf)+makeLine("expenses",colors[1],yf)+makeLine("investments",colors[2],yi);
+ const dots=[["income",colors[0],yf],["expenses",colors[1],yf],["investments",colors[2],yi]].map(([k,c,fn])=>rows.map((r,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+fn(n(r[k])).toFixed(1)+'" r="3.5" fill="'+c+'"><title>'+k+': '+money(n(r[k]))+' · '+r.date+'</title></circle>').join("")).join("");
+ const grid=[0,1,2,3].map(i=>{const v=flowMax*i/3,yy=yf(v),iv=lo+(hi-lo)*i/3;return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="var(--line)" stroke-dasharray="3 4"/><text x="'+(L-9)+'" y="'+(yy+4)+'" text-anchor="end" fill="var(--muted)" font-size="10">'+(v>=1000?(v/1000).toFixed(0)+'k':v.toFixed(0))+'</text><text x="'+(W-R+9)+'" y="'+(yy+4)+'" text-anchor="start" fill="var(--muted)" font-size="10">'+(iv>=1000?(iv/1000).toFixed(0)+'k':iv.toFixed(0))+'</text>'}).join("");
  const labels=rows.map((r,i)=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="var(--muted)" font-size="10">'+html(r.date.slice(5,7)+"/"+r.date.slice(2,4))+'</text>').join("");
- return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Line chart of earned income, expenditure and investment value over time" style="width:100%;height:auto;display:block">'+grid+paths+dots+labels+'</svg>';
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Line chart of monthly earned income and expenditure on the left axis, and investment portfolio value on the right axis" style="width:100%;height:auto;display:block">'+grid+paths+dots+labels+'<text x="'+(L-2)+'" y="12" fill="var(--muted)" font-size="10">Income / expenditure</text><text x="'+(W-R+2)+'" y="12" fill="var(--muted)" font-size="10">Investments</text></svg>';
 }
 function addPerformanceRecord(){
  const date=document.getElementById("perfDate")?.value,income=Number(document.getElementById("perfIncome")?.value),expenses=Number(document.getElementById("perfExpenses")?.value),investments=Number(document.getElementById("perfInvestments")?.value);
