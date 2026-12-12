@@ -535,7 +535,7 @@ const MARKET_MODULE_HTML="<!DOCTYPE html>\n\n<html lang=\"en\"><head><meta chars
 
 const TABS=[
  ["overview","Financial Overview"],["income","Income & Budget"],
- ["expenses","Expense Manager"],["insurance","Insurance & Protection"],
+ ["expenses","Expense Manager"],["performance","Performance Tracker"],["insurance","Insurance & Protection"],
  ["assets","Assets & Net Worth"],["investments","Investment Centre"],
  ["simulator","Investment Calculator"],["tax","Tax Planning"],
  ["fire","FIRE & Retirement Planner"],["estate","Estate & Legacy Planner"],
@@ -601,7 +601,7 @@ const DEMO={
   notes:"Fictional learning example only."
  },
  marketNotes:[{title:"Demo market observation",detail:"Fictional sample. Not a live quote or news report."}],
- history:[],transactions:[],valuations:[],estateAssets:[],taxInputs:{},trustRecords:[],settings:{theme:"dark",themeDefaultVersion:1,accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null}
+ history:[],transactions:[],valuations:[],performanceRecords:[{date:"2026-01-01",income:12500,expenses:5200,investments:280000},{date:"2026-02-01",income:12500,expenses:5350,investments:286500},{date:"2026-03-01",income:12800,expenses:5100,investments:291000},{date:"2026-04-01",income:12800,expenses:5480,investments:297500},{date:"2026-05-01",income:13000,expenses:5250,investments:301000},{date:"2026-06-01",income:13000,expenses:5600,investments:307800},{date:"2026-07-01",income:13000,expenses:5400,investments:313200},{date:"2026-08-01",income:13200,expenses:5550,investments:318500},{date:"2026-09-01",income:13200,expenses:5300,investments:321400},{date:"2026-10-01",income:13200,expenses:5750,investments:328900},{date:"2026-11-01",income:13333,expenses:5480,investments:334500},{date:"2026-12-01",income:13333,expenses:5650,investments:340000}],estateAssets:[],taxInputs:{},trustRecords:[],settings:{theme:"dark",themeDefaultVersion:1,accentTheme:"tangerine",emergencyFundMonths:6,lastBackup:null}
 };
 
 let data=null,activeTab="overview",overviewNavExpanded=true;
@@ -681,7 +681,7 @@ function overviewMetricCard(label,value,source,actions){
 function table(headers,rows){return `<div class="table-wrap"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows||""}</tbody></table></div>`}
 const NAV_ICONS={overview:'▦',income:'↗',expenses:'↘',insurance:'◇',assets:'◫',investments:'◉',simulator:'∑',tax:'▤',fire:'♨',estate:'⌂',markets:'⌁',news:'▤',vault:'▣',settings:'⚙'};
 const OVERVIEW_SUBTABS=[
- ["income","Income & Budget"],["expenses","Expense Manager"],["insurance","Insurance & Protection"],
+ ["income","Income & Budget"],["expenses","Expense Manager"],["performance","Performance Tracker"],["insurance","Insurance & Protection"],
  ["assets","Assets & Net Worth"],["investments","Investment Centre"],["simulator","Investment Calculator"],
  ["tax","Tax Planning"],["fire","FIRE & Retirement Planner"],["estate","Estate & Legacy Planner"]
 ];
@@ -759,7 +759,7 @@ function save(){
 function setCloudStatus(message){const el=document.getElementById("cloudStatus");if(el)el.textContent=message||""}
 function blankPersonalData(){
  const x=clone(DEMO);x.mode="PERSONAL";x.profile={household:"My Household",username:"",country:"Canada",province:"Ontario",currency:"CAD",adults:[],children:0};
- ["income","expenses","assets","liabilities","insurance","investments","history","transactions","valuations","estateAssets","trustRecords","marketNotes"].forEach(k=>x[k]=[]);
+ ["income","expenses","assets","liabilities","insurance","investments","history","transactions","valuations","performanceRecords","estateAssets","trustRecords","marketNotes"].forEach(k=>x[k]=[]);
  x.estate={deceased:"",survivor:"",children:0,rrspValue:0,rrspTransferQualifies:false,nonRegisteredValue:0,nonRegisteredACB:0,otherProbateAssets:0,probateEstateUnplanned:0,probateEstatePlanned:0,spouseTransferQualifies:false,assumedEffectiveTaxRate:0,assumedCapitalGainInclusion:50,willStatus:"Not entered",executor:"",guardians:"",beneficiaryReview:"Not reviewed",notes:""};
  x.goals={currentAge:0,retirementAge:65,retirementSpending:0,plannedAnnualContribution:0,inflation:2.5,withdrawalRate:4,expectedReturn:6,fatFireMultiplier:2};
  x.tax={country:"Canada",province:"Ontario",taxYear:new Date().getFullYear()};
@@ -936,6 +936,41 @@ function overviewVisuals(){
  return `<div class="visual-grid"><section class="visual-panel"><div class="visual-panel-head"><div><h3>Asset allocation</h3><div class="sub">Live distribution of household assets entered below</div></div><span class="visual-icon" aria-hidden="true">◫</span></div>${svgDonut(vals,groups)}<div class="visual-actions"><button type="button" class="overview-link" onclick="go('assets')">Manage assets <span aria-hidden="true">→</span></button></div></section><section class="visual-panel"><div class="visual-panel-head"><div><h3>Monthly cash flow</h3><div class="sub">Live income compared with recorded expenses</div></div><span class="visual-icon" aria-hidden="true">↗</span></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly income and expenses bar chart"><line x1="25" y1="${base}" x2="420" y2="${base}" stroke="var(--line)"/>${bar(95,inc,'Income','var(--accent)')}${bar(255,exp,'Expenses','var(--chart-secondary)')}<text x="25" y="18" font-size="10" fill="var(--muted)">Monthly · ${html(data.profile.currency)}</text></svg><div class="visual-legend"><span><i style="background:var(--accent)"></i>Income</span><span><i style="background:var(--chart-secondary)"></i>Expenses</span><span><b>${money(inc-exp)}</b> monthly surplus</span></div><div class="visual-actions"><button type="button" class="overview-link" onclick="go('income')">Update income <span aria-hidden="true">→</span></button><button type="button" class="overview-link" onclick="go('expenses')">Update expenses <span aria-hidden="true">→</span></button></div></section></div>`;
 }
 function fireComparisonChart(tiers){const entries=[['Fat FIRE',tiers.fat],['Full FIRE',tiers.full],['Coast FIRE',tiers.coast]],colors=['#8b6bd6','#3478d4','#28a879'];return `<section class="visual-panel"><h3>Financial independence progress</h3><div class="sub">Progress toward each target · capped at 100%</div>${entries.map(([name,m],i)=>`<div style="margin:13px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><b>${name}</b><b>${m.progress.toFixed(1)}%</b></div><div class="progress" style="height:12px"><span style="width:${m.progress}%;background:${colors[i]}"></span></div><div class="small muted">${m.achieved?'Target achieved':money(m.away)+' remaining'}</div></div>`).join('')}</section>`;}
+
+function performancePage(){
+ const rows=(data.performanceRecords||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const latest=rows[rows.length-1]||{income:0,expenses:0,investments:0},first=rows[0]||latest;
+ const moneyFmt=v=>money(n(v)),delta=n(latest.investments)-n(first.investments);
+ const tableRows=rows.slice().reverse().map(r=>`<tr><td>${html(r.date)}</td><td>${moneyFmt(r.income)}</td><td>${moneyFmt(r.expenses)}</td><td>${moneyFmt(r.investments)}</td><td><button class="danger" onclick="deletePerformanceRecord('${html(r.date)}')">Delete</button></td></tr>`).join("");
+ return `<h2>Performance Tracker</h2><p class="muted">Track monthly earned household income, expenditure and total investment portfolio value. Add one dated observation per month; entries are saved automatically.</p>
+ <div class="grid">${card("Latest earned income",moneyFmt(latest.income))}${card("Latest expenditure",moneyFmt(latest.expenses))}${card("Latest investment value",moneyFmt(latest.investments))}${card("Investment value change",moneyFmt(delta))}</div>
+ <section class="visual-panel"><h3>Household financial progress</h3><div class="sub">Line chart · ${rows.length} saved observations · ${html(data.profile.currency||"CAD")}. Income and expenditure are monthly amounts; investments are total portfolio market value.</div>${performanceChart(rows)}<div class="visual-legend"><span><i style="background:#2d83d7"></i>Earned income</span><span><i style="background:#e28a35"></i>Expenditure</span><span><i style="background:#25a477"></i>Investments</span></div></section>
+ <section class="panel"><h3>Add monthly data</h3><div class="formrow"><label>Month<input id="perfDate" type="date" value="${new Date().toISOString().slice(0,10)}"></label><label>Earned income (${html(data.profile.currency||"CAD")})<input id="perfIncome" type="number" min="0" step="0.01" placeholder="e.g. 12500"></label><label>Expenditure (${html(data.profile.currency||"CAD")})<input id="perfExpenses" type="number" min="0" step="0.01" placeholder="e.g. 5400"></label><label>Investment portfolio value (${html(data.profile.currency||"CAD")})<input id="perfInvestments" type="number" min="0" step="0.01" placeholder="e.g. 320000"></label><button class="primary-action" onclick="addPerformanceRecord()">Save data</button></div><p class="small muted">Saving another entry for the same date updates that record. Use your household profile currency.</p></section>
+ <section class="panel"><h3>Saved history</h3>${table(["Month","Earned income","Expenditure","Investment value","Action"],tableRows)}<p class="small muted">Demo and Offline Personal save on this device; Personal Cloud syncs to your signed-in private workspace.</p></section>`;
+}
+function performanceChart(rows){
+ if(!rows.length)return '<p class="muted">Add monthly data to build your progress chart.</p>';
+ const W=800,H=320,L=66,R=72,T=24,B=50,iw=W-L-R,ih=H-T-B;
+ const flowMax=Math.max(1,...rows.flatMap(r=>[n(r.income),n(r.expenses)]))*1.15;
+ const invVals=rows.map(r=>n(r.investments)),invMin=Math.min(...invVals),invMax=Math.max(...invVals),invPad=Math.max((invMax-invMin)*.15,Math.max(invMax,1)*.03),lo=Math.max(0,invMin-invPad),hi=invMax+invPad;
+ const x=i=>L+(rows.length===1?iw/2:i/(rows.length-1)*iw),yf=v=>T+ih-(v/flowMax)*ih,yi=v=>T+ih-((v-lo)/(hi-lo||1))*ih;
+ const colors=["#2d83d7","#e28a35","#25a477"];
+ const makeLine=(key,color,yfn)=>'<polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="'+rows.map((r,i)=>x(i).toFixed(1)+','+yfn(n(r[key])).toFixed(1)).join(" ")+'"/>';
+ const paths=makeLine("income",colors[0],yf)+makeLine("expenses",colors[1],yf)+makeLine("investments",colors[2],yi);
+ const dots=[["income",colors[0],yf],["expenses",colors[1],yf],["investments",colors[2],yi]].map(([k,c,fn])=>rows.map((r,i)=>'<circle cx="'+x(i).toFixed(1)+'" cy="'+fn(n(r[k])).toFixed(1)+'" r="3.5" fill="'+c+'"><title>'+k+': '+money(n(r[k]))+' · '+r.date+'</title></circle>').join("")).join("");
+ const grid=[0,1,2,3].map(i=>{const v=flowMax*i/3,yy=yf(v),iv=lo+(hi-lo)*i/3;return '<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="var(--line)" stroke-dasharray="3 4"/><text x="'+(L-9)+'" y="'+(yy+4)+'" text-anchor="end" fill="var(--muted)" font-size="10">'+(v>=1000?(v/1000).toFixed(0)+'k':v.toFixed(0))+'</text><text x="'+(W-R+9)+'" y="'+(yy+4)+'" text-anchor="start" fill="var(--muted)" font-size="10">'+(iv>=1000?(iv/1000).toFixed(0)+'k':iv.toFixed(0))+'</text>'}).join("");
+ const labels=rows.map((r,i)=>'<text x="'+x(i)+'" y="'+(H-18)+'" text-anchor="middle" fill="var(--muted)" font-size="10">'+html(r.date.slice(5,7)+"/"+r.date.slice(2,4))+'</text>').join("");
+ return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Line chart of monthly earned income and expenditure on the left axis, and investment portfolio value on the right axis" style="width:100%;height:auto;display:block">'+grid+paths+dots+labels+'<text x="'+(L-2)+'" y="12" fill="var(--muted)" font-size="10">Income / expenditure</text><text x="'+(W-R+2)+'" y="12" fill="var(--muted)" font-size="10">Investments</text></svg>';
+}
+function addPerformanceRecord(){
+ const date=document.getElementById("perfDate")?.value,income=Number(document.getElementById("perfIncome")?.value),expenses=Number(document.getElementById("perfExpenses")?.value),investments=Number(document.getElementById("perfInvestments")?.value);
+ if(!date||![income,expenses,investments].every(Number.isFinite)||[income,expenses,investments].some(v=>v<0)){alert("Enter a valid date and non-negative values for all three fields.");return;}
+ const row={date,income,expenses,investments,source:workspaceMode==="DEMO"?"SYNTHETIC_DEMO":"USER_ENTERED"},i=data.performanceRecords.findIndex(x=>x.date===date);
+ if(i>=0)data.performanceRecords[i]=row;else data.performanceRecords.push(row);
+ data.performanceRecords.sort((a,b)=>a.date.localeCompare(b.date));saveAndRender();
+}
+function deletePerformanceRecord(date){if(!confirm("Delete the performance record for "+date+"?"))return;data.performanceRecords=data.performanceRecords.filter(x=>x.date!==date);saveAndRender();}
+
 function overview(){
  const s=selectedSnapshot(),v=s||snapshot();
  const h=s?(s.healthBreakdown?{value:s.healthScore,parts:s.healthBreakdown.map(x=>[x.name,x.score,x.weight])}:null):score();
@@ -1325,7 +1360,7 @@ function render(){
  applyTheme();
  const tb=document.getElementById("themeToggle");if(tb)tb.textContent=data.settings.theme==="dark"?"☀ Light":"☾ Dark";
  const home=document.getElementById("homeButton");if(home)home.hidden=activeTab==="overview";
- const pages={overview,income:incomePage,expenses:expensesPage,insurance:insurancePage,assets:assetsPage,investments:investmentsPage,simulator:simulatorPage,tax:taxPage,fire:firePage,estate:estatePage,markets:marketsPage,news:newsPage,vault:vaultPage,settings:settingsPage};
+ const pages={overview,income:incomePage,expenses:expensesPage,performance:performancePage,insurance:insurancePage,assets:assetsPage,investments:investmentsPage,simulator:simulatorPage,tax:taxPage,fire:firePage,estate:estatePage,markets:marketsPage,news:newsPage,vault:vaultPage,settings:settingsPage};
  if(activeTab!=="vault"&&vaultKey)lockVault();
  document.getElementById("content").innerHTML=pages[activeTab]();
  if(activeTab==="markets"||activeTab==="news"){
@@ -1400,7 +1435,7 @@ function upgrade(){
  if(!data.settings.accentTheme)data.settings.accentTheme="tangerine";
  normalizeAccentTheme();
  if(!data.settings.emergencyFundMonths)data.settings.emergencyFundMonths=6;
- data.history=data.history||[];data.transactions=data.transactions||[];data.valuations=data.valuations||[];data.estateAssets=data.estateAssets||[];data.taxInputs=data.taxInputs||{};data.trustRecords=data.trustRecords||[];
+ data.history=data.history||[];data.transactions=data.transactions||[];data.valuations=data.valuations||[];data.performanceRecords=Array.isArray(data.performanceRecords)?data.performanceRecords:[];data.estateAssets=data.estateAssets||[];data.taxInputs=data.taxInputs||{};data.trustRecords=data.trustRecords||[];
  data.income=data.income||[];data.expenses=data.expenses||[];data.assets=data.assets||[];
  data.liabilities=data.liabilities||[];data.insurance=data.insurance||[];data.investments=data.investments||[];
  data.estate=data.estate||clone(DEMO.estate);data.goals=data.goals||clone(DEMO.goals);if(!Number.isFinite(Number(data.goals.fatFireMultiplier)))data.goals.fatFireMultiplier=2;
